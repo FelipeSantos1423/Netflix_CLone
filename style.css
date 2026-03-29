@@ -1,0 +1,181 @@
+/* Estilo inspirado na tela de seleção de perfil Netflix */
+* {
+	box-sizing: border-box;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	min-height: 100%;
+	font-family: 'Helvetica Neue', Arial, sans-serif;
+	color: #fff;
+	background: radial-gradient(circle at top, #222 0%, #000 60%);
+}
+
+main {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: 2rem 1rem;
+}
+
+header h1 {
+	font-size: clamp(1.8rem, 4vw, 3rem);
+	margin: 0;
+	letter-spacing: 1px;
+}
+
+header p {
+	font-size: 1rem;
+	color: #ddd;
+	margin-top: 0.5rem;
+}
+
+.profiles {
+	font-size: large;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	margin-top: 2rem;
+	width: 100%;
+}
+
+/* REMOVE LISTA PADRÃO */
+.profiles > ul,
+.profiles > ul > li > ol,
+.profiles > ul > li > ol > li {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.profiles > ul > li > ol {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+}
+
+/* PERFIL (AGORA MAIOR) */
+.profile {
+	cursor: pointer;
+	border-radius: 0.75rem;
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	border: 2px solid #e50914;
+
+	flex: 0 0 220px;   /* TAMANHO MAIOR */
+	max-width: 240px;
+}
+
+/* HOVER ESTILO NETFLIX */
+.profile:hover,
+.profile:focus-within {
+	transform: translateY(-5px) scale(1.05);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+	border-color: #ffffff;
+}
+
+/* CONTAINER DA IMAGEM */
+figure {
+	margin: 0;
+	background: #111;
+	padding: 0.6rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+/* IMAGEM */
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 0.5rem;
+}
+
+/* NOME */
+figcaption {
+	margin-top: 0.8rem;
+	font-weight: bold;
+	font-size: 1.2rem;
+	color: #f3f3f3;
+	text-align: center;
+}
+
+/*DARK MODE OR LIGHT MODE*/
+
+.mode-toggle {
+    position: fixed;
+    right: 1rem;
+    top: 1rem;
+    z-index: 999;
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px;
+    padding: 0.55rem 0.75rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    backdrop-filter: blur(6px);
+}
+.mode-toggle:focus-visible {
+    outline: 2px solid #e50914;
+}
+
+body.light-mode {
+    color: #111;
+    background: radial-gradient(circle at top, #f3f3f3 0%, #ddd 100%);
+}
+
+body.light-mode header p {
+    color: #333;
+}
+
+body.light-mode figure {
+    background: #fff;
+}
+
+body.light-mode .profile {
+    border-color: #555;
+}
+
+body.light-mode .profile:hover {
+    border-color: #e50914;
+}
+
+body.light-mode figcaption {
+	margin-top: 0.6rem;
+	font-weight: bold;
+	color: black;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 500px) {
+	.profiles {
+		width: min(980px, 100%);
+		gap: 1.25rem;
+	}
+
+}
+
+/* Responsividade para telas menores: duas colunas */
+@media (max-width: 768px) {
+	.profiles > ul > li > ol {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		justify-items: center;
+		gap: 1.5rem;
+	}
+	.profile {
+		flex: none;
+		width: 100%;
+		max-width: none;
+	}
+}
